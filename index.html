@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京东物流 省心高效|技术驱动_快递物流双服务,助力千万家企业降本增效</title>
+<meta name="keywords" content="京东物流,快递,物流,大件物流,冷链物流,跨境物流,供应链,寄快递,查快递,快递收费">
+<meta name="description" content="京东物流是中国领先的综合快递物流公司,无论是日常个人寄快递、大规模物流运输,还是专业的大件物流货运,均能从容应对。致力于提供安心无忧的寄快递体验与便捷高效的物流查询服务。客服专线950616,7*24小时服务。">
+<!--
+  课程作业：京东物流官网首页（https://www.jdl.com/）的静态复刻练习。
+  仅用于前端学习与技术演示，非京东官方页面；页面素材版权归京东物流所有。
+-->
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://jdl-carbon.s3-cache-accelerate.cn-north-1.jdcloud-oss.com">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="top-item has-menu">
+        <span>集团网站</span><img class="caret" src="assets/img/icon-caret.png" alt="">
+        <div class="top-menu">
+          <a href="https://www.jd.com" target="_blank" rel="noopener">京东集团</a>
+          <a href="https://www.jdwl.com" target="_blank" rel="noopener">京东物流</a>
+          <a href="https://www.jdhealth.com" target="_blank" rel="noopener">京东健康</a>
+          <a href="https://www.jdcloud.com" target="_blank" rel="noopener">京东云</a>
+          <a href="https://www.jingdongtech.com" target="_blank" rel="noopener">京东科技</a>
+          <a href="https://www.jdproperty.com" target="_blank" rel="noopener">京东产发</a>
+        </div>
+      </div>
+      <div class="top-item has-menu">
+        <span>简体中文</span><img class="caret" src="assets/img/icon-caret.png" alt="">
+        <div class="top-menu">
+          <a href="https://www.jdl.com/">简体中文</a>
+          <a href="https://www.jdl.com/hk">繁體中文</a>
+          <a href="https://www.jdl.com/en">English</a>
+        </div>
+      </div>
+      <a class="login-btn" href="https://plogin.m.jd.com/login/login" target="_blank" rel="noopener">登录</a>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="index.html" aria-label="京东物流">
+        <img src="assets/img/logo.png" alt="JDL 京东物流">
+      </a>
+      <nav class="main-nav" id="mainNav"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ 首屏 Banner ============ -->
+  <section class="banner" id="banner">
+    <div class="slides" id="bannerSlides">
+      <div class="slide active">
+        <video class="slide-media" src="assets/img/hero.mp4" poster="assets/img/hero-poster.webp"
+               autoplay muted loop playsinline></video>
+        <div class="slide-text">
+          <p>助力企业降本增效</p>
+          <p>一体化供应链解决方案专家</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img class="slide-media" src="assets/img/banner-2.jpg" alt="">
+        <div class="slide-text"></div>
+      </div>
+      <div class="slide">
+        <img class="slide-media" src="assets/img/banner-3.jpg" alt="">
+        <div class="slide-text"></div>
+      </div>
+      <div class="slide">
+        <img class="slide-media" src="assets/img/banner-4.jpg" alt="">
+        <div class="slide-text"></div>
+      </div>
+      <div class="slide">
+        <img class="slide-media" src="assets/img/banner-5.jpg" alt="">
+        <div class="slide-text"></div>
+      </div>
+      <div class="slide">
+        <img class="slide-media" src="assets/img/banner-6.jpg" alt="">
+        <div class="slide-text"></div>
+      </div>
+    </div>
+    <div class="pagination" id="bannerPager"></div>
+  </section>
+
+  <!-- ============ 运单查询 + 快捷入口 ============ -->
+  <div class="search-wrap container">
+    <div class="waybill-box">
+      <div class="waybill">
+        <div class="waybill-field">
+          <img class="search-icon" src="assets/img/icon-search.png" alt="">
+          <input id="waybillInput" type="text" autocomplete="off" placeholder="请输入运单号或包裹号">
+        </div>
+        <div class="waybill-submit" id="waybillSubmit">查快递</div>
+      </div>
+    </div>
+    <div class="quick-search">
+      <a class="quick-item" href="https://www.jdl.com/send/sendSingleEntry/" target="_blank" rel="noopener">
+        <i class="icon" style="background-image:url(assets/img/quick-send.png)"></i>
+        <span class="tag">寄多件更方便</span>
+        <span class="label">我要寄件</span>
+      </a>
+      <a class="quick-item" href="https://www.jdl.com/aging-page/" target="_blank" rel="noopener">
+        <i class="icon" style="background-image:url(assets/img/quick-aging.png)"></i>
+        <span class="label">运费&amp;时效查询</span>
+      </a>
+      <a class="quick-item" href="https://www.jdl.com/serve-range/" target="_blank" rel="noopener">
+        <i class="icon" style="background-image:url(assets/img/quick-range.png)"></i>
+        <span class="label">服务范围</span>
+      </a>
+      <a class="quick-item" href="https://www.jdl.com/network/" target="_blank" rel="noopener">
+        <i class="icon" style="background-image:url(assets/img/quick-network.png)"></i>
+        <span class="label">网点查询</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ============ 物流服务 ============ -->
+  <section class="service-section">
+    <h2 class="section-title">面向丰富场景的物流服务</h2>
+    <div class="container service-inner">
+      <button class="scroll-btn scroll-btn-left is-disabled" id="tabsPrev" aria-label="上一组服务">
+        <i class="chev chev-left"></i>
+      </button>
+      <button class="scroll-btn scroll-btn-right" id="tabsNext" aria-label="下一组服务">
+        <i class="chev chev-right"></i>
+      </button>
+      <div class="service-types-wrap">
+        <div class="service-tabs" id="serviceTabs"></div>
+      </div>
+      <div class="service-content" id="serviceContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 行业解决方案 ============ -->
+  <section class="industry-section on-dark" id="industrySection">
+    <h2 class="section-title">热门行业解决方案</h2>
+    <p class="section-sub">京东物流完善的服务体系为企业保驾护航</p>
+    <div class="container industry-content">
+      <div class="industry-info">
+        <h3 class="industry-title" id="industryTitle"></h3>
+        <p class="industry-desc" id="industryDesc"></p>
+        <ul class="feature-list" id="industryFeatures"></ul>
+      </div>
+    </div>
+    <div class="industry-tabs" id="industryTabs"></div>
+  </section>
+
+  <!-- ============ 物流网络 ============ -->
+  <section class="network-section">
+    <h2 class="section-title">物流网络</h2>
+    <p class="section-sub">遍布全球的基础设施为物流提供快速稳定、智能可靠的服务</p>
+    <div class="container network-inner">
+      <div class="stats" id="stats"></div>
+      <div class="network-features">
+        <div class="feature"><img src="assets/img/net-earth.png" alt=""><span class="name">全网覆盖</span></div>
+        <div class="feature"><img src="assets/img/net-menu.png" alt=""><span class="name">数实融合</span></div>
+        <div class="feature"><img src="assets/img/net-chain.png" alt=""><span class="name">全链共生</span></div>
+        <div class="feature"><img src="assets/img/net-time.png" alt=""><span class="name">7X24小时服务</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 新闻动态 ============ -->
+  <section class="news-section">
+    <div class="news-overlay"></div>
+    <div class="container news-inner">
+      <h2 class="section-title on-dark">新闻动态</h2>
+      <div class="news-list" id="newsList"></div>
+    </div>
+  </section>
+
+  <!-- ============ APP 下载 ============ -->
+  <section class="app-section" id="app">
+    <img class="app-bg" src="assets/img/app-bg.jpg" alt="下载京东快递APP">
+    <div class="contact-bar">
+      <span class="label">更多联系方式：</span>
+      <div class="contact-entry">
+        <div class="trigger">
+          <img src="assets/img/contact-wechat.png" alt="微信公众号">
+          <span>微信公众号</span>
+          <div class="qr-pop">
+            <div class="qr-item"><img src="assets/img/qr-express.jpg" alt="京东快递"><p>京东快递</p></div>
+            <div class="qr-item"><img src="assets/img/qr-jdl.jpg" alt="京东物流"><p>京东物流</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-entry">
+        <div class="trigger">
+          <img src="assets/img/contact-mini.png" alt="小程序">
+          <span>小程序</span>
+          <div class="qr-pop">
+            <div class="qr-item"><img src="assets/img/qr-mini.jpg" alt="京东快递"><p>京东快递</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-entry">
+        <div class="trigger">
+          <img src="assets/img/contact-work.png" alt="企业微信">
+          <span>企业微信</span>
+          <div class="qr-pop">
+            <div class="qr-item"><img src="assets/img/qr-work.png" alt="企业微信"><p>企业微信</p></div>
+          </div>
+        </div>
+      </div>
+      <span class="phone">咨询电话 950616</span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-content container">
+    <ul class="link-map">
+      <li class="link-item">
+        <h3 class="name">更多推荐</h3>
+        <ul class="sub-link">
+          <li><a href="https://www.jdl.com/cms/?projectCode=jdwl&amp;resCode=pos00044&amp;contentType=2&amp;needContentInfo=1" target="_blank" rel="noopener">京东服务</a></li>
+          <li><a href="https://www.jdl.com/news/list" target="_blank" rel="noopener">最新资讯</a></li>
+          <li><a href="https://www.jdl.com/news/3313/content01394" target="_blank" rel="noopener">航空业务合作</a></li>
+          <li><a href="https://www.jdl.com/cms/?projectCode=jdwl&amp;resCode=pos00034&amp;contentType=2&amp;needContentInfo=1" target="_blank" rel="noopener">商家优惠通道</a></li>
+        </ul>
+      </li>
+      <li class="link-item">
+        <h3 class="name">便捷入口</h3>
+        <ul class="sub-link">
+          <li><a href="https://wl.jdl.com?source=jdwlgw" target="_blank" rel="noopener">商家工作台</a></li>
+          <li><a href="https://contract.jdl.com/platform" target="_blank" rel="noopener">电子合同签约</a></li>
+          <li><a href="https://get.jd.com/#/survey/index?id=7026177295079915" target="_blank" rel="noopener">意见反馈</a></li>
+        </ul>
+      </li>
+      <li class="link-item">
+        <h3 class="name">服务支持</h3>
+        <ul class="sub-link">
+          <li><a href="https://www.jdl.com/send/sendSingleEntry/?isCnet=1" target="_blank" rel="noopener">寄快递</a></li>
+          <li><a href="https://www.jdl.com/orderSearch" target="_blank" rel="noopener">查快递</a></li>
+          <li><a href="https://www.jdl.com/serve-range" target="_blank" rel="noopener">服务范围查询</a></li>
+          <li><a href="https://www.jdl.com/serviceDetails" target="_blank" rel="noopener">服务细则</a></li>
+          <li><a href="https://getwuce.jdl.com/" target="_blank" rel="noopener">物流合作</a></li>
+        </ul>
+      </li>
+      <li class="link-item">
+        <h3 class="name">可持续发展</h3>
+        <ul class="sub-link">
+          <li><a href="https://www.jdl.com/esg" target="_blank" rel="noopener">ESG</a></li>
+          <li><a href="https://www.jdl.com/carbonFootprint" target="_blank" rel="noopener">碳足迹计算</a></li>
+        </ul>
+      </li>
+      <li class="link-item">
+        <h3 class="name">关于我们</h3>
+        <ul class="sub-link">
+          <li><a href="https://www.jdl.com/profile" target="_blank" rel="noopener">公司介绍</a></li>
+          <li><a href="https://www.jdl.com/news/list" target="_blank" rel="noopener">新闻公告</a></li>
+          <li><a href="https://ir.jdl.com" target="_blank" rel="noopener">投资者关系</a></li>
+          <li><a href="https://www.jdl.com/contactUs" target="_blank" rel="noopener">联系我们</a></li>
+          <li><a href="mailto:org.jdlmprtog1@jd.com">政企合作</a></li>
+        </ul>
+      </li>
+      <li class="link-item">
+        <h3 class="name">友情链接</h3>
+        <ul class="sub-link">
+          <li><a href="https://www.deppon.com/" target="_blank" rel="noopener">德邦快递</a></li>
+          <li><a href="https://pro.jd.com/" target="_blank" rel="noopener">京东企业购</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="beian-wrap">
+      <img src="assets/img/badge-wangan.png" alt="">
+      <img src="assets/img/badge-kexin.png" alt="">
+      <img src="assets/img/badge-police.png" alt="">
+      <img src="assets/img/badge-anwang.png" alt="">
+      <img src="assets/img/badge-guoan.png" alt="">
+    </div>
+  </div>
+  <ul class="other-info-link">
+    <li class="white-link">2004-2026@京东物流版权所有</li>
+    <li><a href="https://ir.jdl.com" target="_blank" rel="nofollow noopener">投资者关系 Investor Relations</a></li>
+    <li class="split-line"></li>
+    <li><a href="https://www.jdl.com/serviceDetails" target="_blank" rel="nofollow noopener">服务细则</a></li>
+    <li><a href="https://www.jdl.com/protocol" target="_blank" rel="nofollow noopener">个人信息保护规则</a></li>
+    <li><a href="https://www.jdl.com/" target="_blank" rel="nofollow noopener">营业执照</a></li>
+    <li class="white-link"><a href="https://www.beian.gov.cn/" rel="nofollow noopener" target="_blank">京公网安备11011502005548号</a></li>
+    <li class="white-link">增值电信业务经营许可证：<a href="https://beian.miit.gov.cn/" rel="nofollow noopener" target="_blank">京ICP备20010510号-7</a></li>
+  </ul>
+</footer>
+
+<!-- 右侧悬浮工具条 -->
+<div class="sidebar">
+  <div class="sidebar-list">
+    <div class="sidebar-item">
+      <div class="icon icon-qiwei"></div>
+      <div class="pop-qiwei">
+        <div class="pop-label">企业客户专属顾问</div>
+        <img src="assets/img/qr-qiwei.png" alt="企业微信二维码">
+      </div>
+    </div>
+    <div class="sidebar-item">
+      <div class="icon icon-chat"></div>
+    </div>
+    <div class="sidebar-item">
+      <div class="icon icon-contact"></div>
+    </div>
+  </div>
+  <div class="sidebar-top" id="backTop" title="回到顶部">
+    <i class="chev chev-up"></i>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
