@@ -1181,6 +1181,8 @@ input {
 .app-bg {
   width: 100%;
   height: auto;
+  aspect-ratio: 2400 / 739;
+  background: #fdf3f0;
 }
 .contact-bar {
   position: absolute;
