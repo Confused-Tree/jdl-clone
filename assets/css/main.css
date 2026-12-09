@@ -949,7 +949,7 @@ input {
    ========================================================================== */
 .network-section {
   padding: 0.6rem 0 0.35rem;
-  background-image: url("../img/network-globe.png"), url("../img/network-bg.jpg");
+  background-image: url("../img/network-globe.png"), url("../img/network-bg.webp");
   background-position: 100% 100%;
   background-repeat: no-repeat;
   background-size: auto 5.88rem, 100% 100%;
@@ -1030,7 +1030,7 @@ input {
   position: relative;
   padding: 0.6rem 0;
   overflow: hidden;
-  background: url("../img/news-bg.jpg") no-repeat 50%;
+  background: url("../img/news-bg.webp") no-repeat 50%;
   background-size: cover;
 }
 .news-overlay {

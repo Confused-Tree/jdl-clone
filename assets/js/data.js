@@ -39,7 +39,7 @@ window.SITE_DATA = {
     "name": "快递快运服务",
     "desc": "向企业及个人客户提供安全可靠、时效领先、专业贴心的快递及快运服务，以及在此基础上的多种增值服务",
     "link": "/express",
-    "img": "assets/img/svc-express.png",
+    "img": "assets/img/svc-express.webp",
     "columns": [
       {
         "title": "快递",
@@ -87,7 +87,7 @@ window.SITE_DATA = {
     "name": "仓配一体服务",
     "desc": "以京仓/云仓+京配/云配服务不同需求的客户，为电商仓平台商家提供高品质以及性价比仓配一体物流服务",
     "link": "/supplyChain",
-    "img": "assets/img/svc-supplyChain.png",
+    "img": "assets/img/svc-supplyChain.webp",
     "columns": [
       {
         "title": "",
@@ -114,7 +114,7 @@ window.SITE_DATA = {
     "name": "大件服务",
     "desc": "面向家电、家居、电动车、健身器材行业，为客户提供全渠道正、逆向全链路一体化的仓&配供应链服务。",
     "link": "/bulky",
-    "img": "assets/img/svc-bulky.png",
+    "img": "assets/img/svc-bulky.webp",
     "columns": [
       {
         "title": "",
@@ -141,7 +141,7 @@ window.SITE_DATA = {
     "name": "送仓服务",
     "desc": "为企业客户提供从货源地到收货仓之间的收货、暂存、分仓调度、运输、送仓、退仓的一体化供应链物流服务。",
     "link": "/reachWarehouse",
-    "img": "assets/img/svc-warehouse.png",
+    "img": "assets/img/svc-warehouse.webp",
     "columns": [
       {
         "title": "",
@@ -168,7 +168,7 @@ window.SITE_DATA = {
     "name": "冷链服务",
     "desc": "专注于生鲜食品，通过构建社会化冷链协同网络，打造全流程、全场景的F2B2C一体化供应链服务平台，实现对商家与消费终端的安心交付",
     "link": "/coldChain",
-    "img": "assets/img/svc-coldChain.png",
+    "img": "assets/img/svc-coldChain.webp",
     "columns": [
       {
         "title": "",
@@ -195,7 +195,7 @@ window.SITE_DATA = {
     "name": "医药服务",
     "desc": "面向受国家药监监管的医药行业，以覆盖全国的仓&配资源，全程追溯控温的数字化能力，为客户提供合规专业、安全高效的多温层履约服务",
     "link": "/medicine",
-    "img": "assets/img/svc-medicine.png",
+    "img": "assets/img/svc-medicine.webp",
     "columns": [
       {
         "title": "",
@@ -222,7 +222,7 @@ window.SITE_DATA = {
     "name": "京东服务",
     "desc": "京东物流旗下行业领先的一站式服务平台",
     "link": "/servicePlus",
-    "img": "assets/img/svc-serviceplus.png",
+    "img": "assets/img/svc-serviceplus.webp",
     "columns": [
       {
         "title": "",
@@ -249,7 +249,7 @@ window.SITE_DATA = {
     "name": "运力服务",
     "desc": "整合公路、铁路、航空、基础设施设备等资源，提供全方位、多层次的物流运输服务",
     "link": "/capacity",
-    "img": "assets/img/svc-capacity.png",
+    "img": "assets/img/svc-capacity.webp",
     "columns": [
       {
         "title": "",
@@ -276,7 +276,7 @@ window.SITE_DATA = {
     "name": "国际物流",
     "desc": "助力中国制造和中国品牌一站出海，并为全球客户提供优质、高效全面的一体化供应链解决方案",
     "link": "/crossBorder",
-    "img": "assets/img/svc-inter.png",
+    "img": "assets/img/svc-inter.webp",
     "columns": [
       {
         "title": "",
@@ -303,7 +303,7 @@ window.SITE_DATA = {
     "name": "物流科技",
     "desc": "致力于创新技术服务与多元场景的有机结合，通过自动化、数字化、智能化的物流科技产品和解决方案，推动高效协同的生态赋能和多元价值的共赢共创",
     "link": "/technology",
-    "img": "assets/img/svc-technology.png",
+    "img": "assets/img/svc-technology.webp",
     "columns": [
       {
         "title": "",
@@ -336,7 +336,7 @@ window.SITE_DATA = {
       "广泛的物流网络覆盖能力"
     ],
     "link": "/consumerGoods",
-    "bg": "assets/img/industry-consumer.jpg",
+    "bg": "assets/img/industry-consumer.webp",
     "icon": "assets/img/ind-icon-consumer.png"
   },
   {
@@ -348,7 +348,7 @@ window.SITE_DATA = {
       "正逆一体"
     ],
     "link": "/dress",
-    "bg": "assets/img/industry-dress.jpg",
+    "bg": "assets/img/industry-dress.webp",
     "icon": "assets/img/ind-icon-dress.png"
   },
   {
@@ -360,7 +360,7 @@ window.SITE_DATA = {
       "提供行业化标准解决方案"
     ],
     "link": "/homeAppliances",
-    "bg": "assets/img/industry-homeAppliances.jpg",
+    "bg": "assets/img/industry-homeAppliances.webp",
     "icon": "assets/img/ind-icon-homeAppliances.png"
   },
   {
@@ -372,7 +372,7 @@ window.SITE_DATA = {
       "全渠道一盘货库存共享"
     ],
     "link": "/digital",
-    "bg": "assets/img/industry-digital.jpg",
+    "bg": "assets/img/industry-digital.webp",
     "icon": "assets/img/ind-icon-digital.png"
   },
   {
@@ -384,7 +384,7 @@ window.SITE_DATA = {
       "自动化提升效率"
     ],
     "link": "/carService",
-    "bg": "assets/img/industry-car.jpg",
+    "bg": "assets/img/industry-car.webp",
     "icon": "assets/img/ind-icon-car.png"
   },
   {
@@ -396,7 +396,7 @@ window.SITE_DATA = {
       "协同数智化能力"
     ],
     "link": "/freshSolution",
-    "bg": "assets/img/industry-fresh.jpg",
+    "bg": "assets/img/industry-fresh.webp",
     "icon": "assets/img/ind-icon-fresh.png"
   }
 ],
@@ -404,25 +404,25 @@ window.SITE_DATA = {
   {
     "title": "一图看懂！京东物流前三季度经营利润同比增长39.2%，显著提升，整体经营高质量健康发展",
     "date": "2026.11.17",
-    "img": "assets/img/news-1.jpg",
+    "img": "assets/img/news-1.webp",
     "link": "https://www.jdl.com/news/8364-content03641"
   },
   {
     "title": "一图读懂京东物流2025年ESG报告",
     "date": "2026.04.25",
-    "img": "assets/img/news-2.jpg",
+    "img": "assets/img/news-2.webp",
     "link": "https://www.jdl.com/news/7577-content03313"
   },
   {
     "title": "全球最高标准京东物流斩获国际软件研发诺贝尔奖",
     "date": "2026.04.23",
-    "img": "assets/img/news-3.jpg",
+    "img": "assets/img/news-3.webp",
     "link": "https://www.jdl.com/news/7569-content03307"
   },
   {
     "title": "服务获权威认可！京东物流旗下JD Express Investment获香港海关AEO认证",
     "date": "2025.08.14",
-    "img": "assets/img/news-4.jpg",
+    "img": "assets/img/news-4.webp",
     "link": "https://www.jdl.com/news/6402-content02881"
   }
 ],
