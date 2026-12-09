@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://jdl-carbon.s3-cache-accelerate.cn-north-1.jdcloud-oss.com">
 <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body>
+<body data-base="" data-page="home">
 
 <header class="site-header" id="siteHeader">
   <div class="topbar">
@@ -38,7 +38,7 @@
           <a href="https://www.jdl.com/en">English</a>
         </div>
       </div>
-      <a class="login-btn" href="https://plogin.m.jd.com/login/login" target="_blank" rel="noopener">登录</a>
+      <span class="login-btn" title="演示页面暂不提供登录">登录</span>
     </div>
   </div>
 
@@ -89,7 +89,7 @@
   </section>
 
   <!-- ============ 运单查询 + 快捷入口 ============ -->
-  <div class="search-wrap container">
+  <div class="search-wrap container" id="query">
     <div class="waybill-box">
       <div class="waybill">
         <div class="waybill-field">
@@ -219,45 +219,45 @@
       <li class="link-item">
         <h3 class="name">更多推荐</h3>
         <ul class="sub-link">
-          <li><a href="https://www.jdl.com/cms/?projectCode=jdwl&amp;resCode=pos00044&amp;contentType=2&amp;needContentInfo=1" target="_blank" rel="noopener">京东服务</a></li>
-          <li><a href="https://www.jdl.com/news/list" target="_blank" rel="noopener">最新资讯</a></li>
-          <li><a href="https://www.jdl.com/news/3313/content01394" target="_blank" rel="noopener">航空业务合作</a></li>
-          <li><a href="https://www.jdl.com/cms/?projectCode=jdwl&amp;resCode=pos00034&amp;contentType=2&amp;needContentInfo=1" target="_blank" rel="noopener">商家优惠通道</a></li>
+          <li><a href="services/">京东服务</a></li>
+          <li><a href="news/">最新资讯</a></li>
+          <li><a href="contact/">航空业务合作</a></li>
+          <li><a href="services/">商家优惠通道</a></li>
         </ul>
       </li>
       <li class="link-item">
         <h3 class="name">便捷入口</h3>
         <ul class="sub-link">
-          <li><a href="https://wl.jdl.com?source=jdwlgw" target="_blank" rel="noopener">商家工作台</a></li>
-          <li><a href="https://contract.jdl.com/platform" target="_blank" rel="noopener">电子合同签约</a></li>
-          <li><a href="https://get.jd.com/#/survey/index?id=7026177295079915" target="_blank" rel="noopener">意见反馈</a></li>
+          <li><a href="contact/">商家工作台</a></li>
+          <li><a href="contact/">电子合同签约</a></li>
+          <li><a href="contact/">意见反馈</a></li>
         </ul>
       </li>
       <li class="link-item">
         <h3 class="name">服务支持</h3>
         <ul class="sub-link">
-          <li><a href="https://www.jdl.com/send/sendSingleEntry/?isCnet=1" target="_blank" rel="noopener">寄快递</a></li>
-          <li><a href="https://www.jdl.com/orderSearch" target="_blank" rel="noopener">查快递</a></li>
-          <li><a href="https://www.jdl.com/serve-range" target="_blank" rel="noopener">服务范围查询</a></li>
-          <li><a href="https://www.jdl.com/serviceDetails" target="_blank" rel="noopener">服务细则</a></li>
-          <li><a href="https://getwuce.jdl.com/" target="_blank" rel="noopener">物流合作</a></li>
+          <li><a href="express/">寄快递</a></li>
+          <li><a href="support/#query">查快递</a></li>
+          <li><a href="support/#range">服务范围查询</a></li>
+          <li><a href="support/#rules">服务细则</a></li>
+          <li><a href="contact/">物流合作</a></li>
         </ul>
       </li>
       <li class="link-item">
         <h3 class="name">可持续发展</h3>
         <ul class="sub-link">
-          <li><a href="https://www.jdl.com/esg" target="_blank" rel="noopener">ESG</a></li>
-          <li><a href="https://www.jdl.com/carbonFootprint" target="_blank" rel="noopener">碳足迹计算</a></li>
+          <li><a href="esg/">ESG</a></li>
+          <li><a href="esg/#carbon">碳足迹计算</a></li>
         </ul>
       </li>
       <li class="link-item">
         <h3 class="name">关于我们</h3>
         <ul class="sub-link">
-          <li><a href="https://www.jdl.com/profile" target="_blank" rel="noopener">公司介绍</a></li>
-          <li><a href="https://www.jdl.com/news/list" target="_blank" rel="noopener">新闻公告</a></li>
+          <li><a href="about/">公司介绍</a></li>
+          <li><a href="news/">新闻公告</a></li>
           <li><a href="https://ir.jdl.com" target="_blank" rel="noopener">投资者关系</a></li>
-          <li><a href="https://www.jdl.com/contactUs" target="_blank" rel="noopener">联系我们</a></li>
-          <li><a href="mailto:org.jdlmprtog1@jd.com">政企合作</a></li>
+          <li><a href="contact/">联系我们</a></li>
+          <li><a href="contact/">政企合作</a></li>
         </ul>
       </li>
       <li class="link-item">
@@ -280,7 +280,7 @@
     <li class="white-link">2004-2026@京东物流版权所有</li>
     <li><a href="https://ir.jdl.com" target="_blank" rel="nofollow noopener">投资者关系 Investor Relations</a></li>
     <li class="split-line"></li>
-    <li><a href="https://www.jdl.com/serviceDetails" target="_blank" rel="nofollow noopener">服务细则</a></li>
+    <li><a href="support/#rules" rel="nofollow noopener">服务细则</a></li>
     <li><a href="https://www.jdl.com/protocol" target="_blank" rel="nofollow noopener">个人信息保护规则</a></li>
     <li><a href="https://www.jdl.com/" target="_blank" rel="nofollow noopener">营业执照</a></li>
     <li class="white-link"><a href="https://www.beian.gov.cn/" rel="nofollow noopener" target="_blank">京公网安备11011502005548号</a></li>

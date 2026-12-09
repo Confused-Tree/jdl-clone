@@ -174,6 +174,7 @@ input {
   position: relative;
   display: flex;
   align-items: center;
+  transform: translateY(0.04rem);
   margin-left: calc(0.4rem * var(--nav-radio));
   cursor: pointer;
 }

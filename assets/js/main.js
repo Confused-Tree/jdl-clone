@@ -1,11 +1,12 @@
 /* ==========================================================================
-   京东物流官网首页复刻 —— 交互脚本（课程作业，非官方）
-   纯原生 JS：Banner 轮播、服务分类切换、行业切换、数字滚动、回到顶部等
+   京东物流官网首页复刻 —— 公共交互（课程作业，非官方）
+   导航渲染 / Banner / 服务切换 / 行业切换 / 数字动画 / 新闻 / 查询
    ========================================================================== */
 (function () {
   'use strict';
 
   var DATA = window.SITE_DATA || {};
+  var BASE = document.body.getAttribute('data-base') || '';
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
@@ -19,6 +20,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, ms || 2200);
   }
+  window.dshToast = toast;
 
   /* ---------------- 顶部导航 ---------------- */
   function renderNav() {
@@ -28,21 +30,20 @@
     (DATA.nav || []).forEach(function (item) {
       var cls = 'nav-item' + (item.active ? ' is-active' : '');
       html += '<div class="' + cls + '">';
-      html += '<a class="nav-link" href="' + item.href + '"' +
-        (item.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' + item.name + '</a>';
+      html += '<a class="nav-link" href="' + BASE + item.href + '">' + item.name + '</a>';
       if (item.menu === 'services') {
         html += '<div class="drop-menu"><div class="drop-inner">';
         html += '<div class="drop-col"><div class="drop-head">物流服务</div>';
         (DATA.services || []).slice(0, 5).forEach(function (s) {
-          html += '<a href="https://www.jdl.com' + s.link + '" target="_blank" rel="noopener">' + s.name + '</a>';
+          html += '<a href="' + BASE + s.path + '">' + s.name + '</a>';
         });
         html += '</div><div class="drop-col"><div class="drop-head">&nbsp;</div>';
         (DATA.services || []).slice(5).forEach(function (s) {
-          html += '<a href="https://www.jdl.com' + s.link + '" target="_blank" rel="noopener">' + s.name + '</a>';
+          html += '<a href="' + BASE + s.path + '">' + s.name + '</a>';
         });
         html += '</div><div class="drop-col"><div class="drop-head">热门行业</div>';
         (DATA.industries || []).slice(0, 4).forEach(function (s) {
-          html += '<a href="https://www.jdl.com' + s.link + '" target="_blank" rel="noopener">' + s.name + '解决方案</a>';
+          html += '<a href="' + BASE + s.path + '">' + s.name + '解决方案</a>';
         });
         html += '</div></div></div>';
       }
@@ -50,26 +51,42 @@
         html += '<div class="drop-menu"><div class="drop-inner">';
         html += '<div class="drop-col"><div class="drop-head">行业解决方案</div>';
         (DATA.industries || []).slice(0, 3).forEach(function (s) {
-          html += '<a href="https://www.jdl.com' + s.link + '" target="_blank" rel="noopener">' + s.name + '解决方案</a>';
+          html += '<a href="' + BASE + s.path + '">' + s.name + '解决方案</a>';
         });
         html += '</div><div class="drop-col"><div class="drop-head">&nbsp;</div>';
         (DATA.industries || []).slice(3).forEach(function (s) {
-          html += '<a href="https://www.jdl.com' + s.link + '" target="_blank" rel="noopener">' + s.name + '解决方案</a>';
+          html += '<a href="' + BASE + s.path + '">' + s.name + '解决方案</a>';
         });
         html += '</div></div></div>';
       }
       html += '</div>';
     });
     nav.innerHTML = html;
+
+    // 高亮当前栏目
+    var page = document.body.getAttribute('data-page') || '';
+    if (page === 'service' || page === 'services') {
+      var items = $$('.nav-item', nav);
+      if (items[1]) { items[1].classList.add('is-active'); items[0].classList.remove('is-active'); }
+    } else if (page === 'industry' || page === 'solutions') {
+      var items2 = $$('.nav-item', nav);
+      if (items2[2]) { items2[2].classList.add('is-active'); items2[0].classList.remove('is-active'); }
+    } else if (page === 'news') {
+      var items3 = $$('.nav-item', nav);
+      if (items3[6]) { items3[6].classList.add('is-active'); items3[0].classList.remove('is-active'); }
+    } else if (page === 'support' || page === 'esg' || page === 'app' || page === 'about' || page === 'contact') {
+      var map = { support: 3, esg: 4, app: 5, about: 6, contact: 6 };
+      var items4 = $$('.nav-item', nav);
+      var i = map[page];
+      if (items4[i]) { items4[i].classList.add('is-active'); items4[0].classList.remove('is-active'); }
+    }
   }
 
   /* ---------------- 头部滚动状态 ---------------- */
   function initHeader() {
     var header = $('#siteHeader');
-    var onScroll = function () {
-      if (!header) return;
-      header.classList.toggle('is-scrolled', window.scrollY > 10);
-    };
+    if (!header) return;
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 10); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -95,12 +112,9 @@
       slides.forEach(function (s, k) { s.classList.toggle('is-active', k === index); });
       bullets.forEach(function (b, k) {
         b.classList.remove('is-active');
-        // 重置进度条动画
         void b.offsetWidth;
         b.classList.toggle('is-active', k === index);
       });
-      var video = $('video', slides[index]);
-      if (video && video.play) { try { video.play(); } catch (e) { /* ignore */ } }
     }
 
     function start() {
@@ -120,16 +134,16 @@
     });
 
     var banner = $('#banner');
-    banner.addEventListener('mouseenter', stop);
-    banner.addEventListener('mouseleave', start);
-
+    if (banner) {
+      banner.addEventListener('mouseenter', stop);
+      banner.addEventListener('mouseleave', start);
+    }
     go(0);
     start();
   }
 
   /* ---------------- 物流服务分类 ---------------- */
-  var SVC_PAGE = 5;          // 每次左右平移 5 个分类
-  var svcIndex = 0;
+  var SVC_PAGE = 5;
   var svcOffset = 0;
 
   function renderServiceTabs() {
@@ -139,14 +153,13 @@
       return '' +
         '<div class="service-tab' + (i === 0 ? ' is-active' : '') + '" data-i="' + i + '">' +
           '<div class="service-con">' +
-            '<img src="assets/img/tab-' + s.key + '.png" alt="' + s.name + '">' +
+            '<img src="' + BASE + 'assets/img/tab-' + s.key + '.png" alt="' + s.name + '">' +
             '<span class="label">' + s.name + '</span>' +
           '</div>' +
           '<div class="active-bar"></div>' +
         '</div>';
     }).join('');
   }
-
   function serviceContentHtml(s) {
     var cols = s.columns || [];
     var items = '';
@@ -161,7 +174,7 @@
 
     return '' +
       '<div class="svc-head anim-up">' +
-        '<h2 class="svc-title"><a href="https://www.jdl.com' + s.link + '" target="_blank" rel="noopener">' + s.name + '</a></h2>' +
+        '<h2 class="svc-title"><a href="' + BASE + s.path + '">' + s.name + '</a></h2>' +
         '<p class="svc-desc">' + s.desc + '</p>' +
       '</div>' +
       '<div class="svc-card anim-up">' +
@@ -174,24 +187,25 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      '<a class="svc-btn anim-up" href="https://www.jdl.com/ecology/cooperation" target="_blank" rel="noopener">' +
+      '<a class="svc-btn anim-up" href="' + BASE + 'contact/">' +
         '<span>立即咨询</span><i class="chev chev-right"></i>' +
       '</a>' +
-      '<img class="svc-image anim-diag" src="' + s.img + '" alt="' + s.name + '">';
+      '<img class="svc-image anim-diag" src="' + BASE + s.img + '" alt="' + s.name + '">';
   }
 
   function setService(i, scrollIntoView) {
     var list = DATA.services || [];
     if (!list.length) return;
-    svcIndex = Math.max(0, Math.min(list.length - 1, i));
+    var idx = Math.max(0, Math.min(list.length - 1, i));
     $$('#serviceTabs .service-tab').forEach(function (el, k) {
-      el.classList.toggle('is-active', k === svcIndex);
+      el.classList.toggle('is-active', k === idx);
     });
     var box = $('#serviceContent');
-    box.innerHTML = serviceContentHtml(list[svcIndex]);
+    if (!box) return;
+    box.innerHTML = serviceContentHtml(list[idx]);
 
     if (scrollIntoView !== false) {
-      var tab = $$('#serviceTabs .service-tab')[svcIndex];
+      var tab = $$('#serviceTabs .service-tab')[idx];
       if (tab) {
         var left = tab.offsetLeft;
         var right = left + tab.offsetWidth;
@@ -216,6 +230,7 @@
   }
 
   function initServices() {
+    if (!$('#serviceTabs') || !$('#serviceContent')) return;
     renderServiceTabs();
     setService(0, false);
     setOffset(0);
@@ -226,13 +241,13 @@
       setService(Number(tab.dataset.i));
     });
 
-    $('#tabsPrev').addEventListener('click', function () {
-      var step = 2.73 * SVC_PAGE * (window.innerWidth / 20);
-      setOffset(svcOffset - step);
+    var prev = $('#tabsPrev');
+    var next = $('#tabsNext');
+    if (prev) prev.addEventListener('click', function () {
+      setOffset(svcOffset - 2.73 * SVC_PAGE * (window.innerWidth / 20));
     });
-    $('#tabsNext').addEventListener('click', function () {
-      var step = 2.73 * SVC_PAGE * (window.innerWidth / 20);
-      setOffset(svcOffset + step);
+    if (next) next.addEventListener('click', function () {
+      setOffset(svcOffset + 2.73 * SVC_PAGE * (window.innerWidth / 20));
     });
 
     window.addEventListener('resize', function () { setOffset(0); });
@@ -247,8 +262,8 @@
         '<div class="ind-tab' + (i === 0 ? ' is-active' : '') + '" data-i="' + i + '">' +
           '<span class="name">' + s.name + '</span>' +
           '<div class="panel">' +
-            '<img class="tab-icon" src="' + s.icon + '" alt="' + s.name + '">' +
-            '<div class="more">了解更多<i class="arrow"></i></div>' +
+            '<img class="tab-icon" src="' + BASE + s.icon + '" alt="' + s.name + '">' +
+            '<a class="more" href="' + BASE + s.path + '">了解更多<i class="arrow"></i></a>' +
           '</div>' +
         '</div>';
     }).join('');
@@ -259,7 +274,8 @@
     if (!list.length) return;
     var s = list[i];
     var section = $('#industrySection');
-    section.style.backgroundImage = 'url("' + s.bg + '")';
+    if (!section) return;
+    section.style.backgroundImage = 'url("' + BASE + s.bg + '")';
     $('#industryTitle').textContent = s.name;
     $('#industryDesc').textContent = s.desc;
     $('#industryFeatures').innerHTML = (s.features || []).map(function (f) {
@@ -277,6 +293,7 @@
   }
 
   function initIndustry() {
+    if (!$('#industryTabs')) return;
     renderIndustryTabs();
     setIndustry(0);
     $('#industryTabs').addEventListener('click', function (e) {
@@ -294,7 +311,7 @@
   function renderStats() {
     var box = $('#stats');
     if (!box) return;
-    box.innerHTML = (DATA.stats || []).map(function (s, i) {
+    box.innerHTML = (DATA.stats || []).map(function (s) {
       return '' +
         '<div class="stat">' +
           '<div class="num"><span class="value" data-value="' + s.value + '" data-comma="' + (s.comma ? 1 : 0) + '">0</span>' +
@@ -305,6 +322,7 @@
   }
 
   function initStats() {
+    if (!$('#stats')) return;
     renderStats();
     var values = $$('#stats .value');
     var done = false;
@@ -360,22 +378,22 @@
     if (!box) return;
     var html = (DATA.news || []).map(function (n) {
       return '' +
-        '<a class="news-card" href="' + n.link + '" target="_blank" rel="noopener">' +
+        '<a class="news-card" href="' + BASE + n.path + '">' +
           '<div class="card-main">' +
-            '<img class="card-image" src="' + n.img + '" alt="">' +
+            '<img class="card-image" src="' + BASE + n.cover + '" alt="">' +
             '<span class="tag">新闻</span>' +
             '<div class="hover-mask">' +
               '<div class="detail-btn">查看详情<i class="chev chev-right"></i></div>' +
             '</div>' +
-            '<span class="date">' + n.date + '</span>' +
+            '<span class="date">' + n.short + '</span>' +
           '</div>' +
           '<h3 class="title">' + n.title + '</h3>' +
         '</a>';
     }).join('');
     html += '' +
       '<div class="more-card">' +
-        '<a class="more-btn" href="https://www.jdl.com/news/list" target="_blank" rel="noopener">更多新闻<i class="chev chev-right"></i></a>' +
-        '<a class="more-btn" href="https://www.jdl.com/activities" target="_blank" rel="noopener">更多活动<i class="chev chev-right"></i></a>' +
+        '<a class="more-btn" href="' + BASE + 'news/">更多新闻<i class="chev chev-right"></i></a>' +
+        '<a class="more-btn" href="' + BASE + 'news/">更多活动<i class="chev chev-right"></i></a>' +
       '</div>';
     box.innerHTML = html;
   }
@@ -384,7 +402,7 @@
   function initSearch() {
     var input = $('#waybillInput');
     var btn = $('#waybillSubmit');
-    if (!btn) return;
+    if (!btn || !input) return;
 
     function query() {
       var v = (input.value || '').trim();
@@ -405,19 +423,15 @@
     }
 
     btn.addEventListener('click', query);
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') query();
-    });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') query(); });
   }
 
   /* ---------------- 回到顶部 / 侧边栏 ---------------- */
   function initSidebar() {
     var top = $('#backTop');
-    if (top) {
-      top.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
+    if (top) top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     $$('.sidebar-item').forEach(function (el) {
       if ($('.pop-qiwei', el)) return;
       el.addEventListener('click', function () {
